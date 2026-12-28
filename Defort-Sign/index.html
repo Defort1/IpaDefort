@@ -1,1 +1,83 @@
-Defort-Sign/index.html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171310">
+  <title>Defort Sign — IPA Signing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Defort Sign home">
+      <span class="brand-mark">D</span><span>DEFORT<span class="brand-light"> SIGN</span></span>
+    </a>
+    <div class="top-right"><span class="status-dot"></span><span>Signing workspace</span><span class="version">BETA</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow"><span></span> PRIVATE SIGNING WORKSPACE</div>
+      <h1>Make your apps<br><em>ready to install.</em></h1>
+      <p>Upload your app and signing assets in one secure workflow.</p>
+    </section>
+
+    <section class="workspace">
+      <aside class="side-panel">
+        <div class="side-heading">WORKFLOW</div>
+        <ol class="steps" id="steps">
+          <li class="step active" data-step="1"><span class="step-number">01</span><span><b>IPA file</b><small>Choose your application</small></span><i></i></li>
+          <li class="step" data-step="2"><span class="step-number">02</span><span><b>P12 certificate</b><small>Add signing certificate</small></span><i></i></li>
+          <li class="step" data-step="3"><span class="step-number">03</span><span><b>Provisioning</b><small>Add mobile profile</small></span><i></i></li>
+          <li class="step" data-step="4"><span class="step-number">04</span><span><b>Sign & finish</b><small>Review your application</small></span><i></i></li>
+        </ol>
+        <div class="privacy-note"><span class="lock">⌑</span><div><b>Private by design</b><small>Files should be sent only to your secured backend. This interface does not store credentials.</small></div></div>
+      </aside>
+
+      <section class="main-panel">
+        <div class="panel-top"><div><div class="section-kicker">01 / APPLICATION</div><h2>Upload your IPA</h2><p class="subtext">Start by selecting an iOS application package.</p></div><span class="file-badge">.IPA ONLY</span></div>
+
+        <div class="dropzone" id="ipaDrop">
+          <input type="file" id="ipaFile" accept=".ipa,application/octet-stream" hidden>
+          <div class="upload-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
+          <h3>Drop your IPA file here</h3><p>or <button class="text-button" id="browseIpa">browse files</button> from your device</p>
+          <span class="format-hint">Only .ipa files are accepted</span>
+        </div>
+        <div class="url-divider"><span></span> OR USE A DIRECT URL <span></span></div>
+        <div class="url-row"><input id="ipaUrl" type="url" placeholder="https://example.com/application.ipa" autocomplete="url"><button class="secondary-btn" id="loadUrl">Load URL</button></div>
+        <div class="file-card hidden" id="ipaCard"><div class="file-icon">IPA</div><div class="file-info"><b id="ipaName">application.ipa</b><small id="ipaMeta">Ready to upload</small></div><button class="remove-btn" data-remove="ipa" aria-label="Remove IPA">×</button></div>
+        <div class="progress-wrap hidden" id="ipaProgress"><div class="progress-label"><span id="ipaProgressText">Uploading IPA…</span><b id="ipaPercent">0%</b></div><div class="progress-track"><span id="ipaBar"></span></div></div>
+
+        <div class="next-section hidden" id="credentials">
+          <div class="section-separator"></div>
+          <div class="panel-top"><div><div class="section-kicker">02 / CERTIFICATE</div><h2>P12 certificate</h2><p class="subtext">Choose the certificate used for signing.</p></div><span class="file-badge">.P12 ONLY</span></div>
+          <label class="mini-drop" for="p12File"><span class="mini-icon">＋</span><span><b id="p12Label">Choose P12 certificate</b><small>Browse your device · .p12 only</small></span><span class="mini-action">Browse</span></label>
+          <input type="file" id="p12File" accept=".p12,application/x-pkcs12" hidden>
+          <div class="password-wrap hidden" id="passwordWrap"><label for="p12Password">P12 PASSWORD <span>Leave empty if no password</span></label><div class="password-field"><input id="p12Password" type="password" placeholder="Enter certificate password" autocomplete="off"><button id="togglePassword" type="button">Show</button></div></div>
+
+          <div class="section-separator"></div>
+          <div class="panel-top"><div><div class="section-kicker">03 / PROFILE</div><h2>MobileProvision</h2><p class="subtext">Add the matching provisioning profile.</p></div><span class="file-badge">.MOBILEPROVISION</span></div>
+          <label class="mini-drop" for="mobileFile"><span class="mini-icon">＋</span><span><b id="mobileLabel">Choose provisioning profile</b><small>Browse your device · .mobileprovision only</small></span><span class="mini-action">Browse</span></label>
+          <input type="file" id="mobileFile" accept=".mobileprovision" hidden>
+
+          <div class="notice"><span>i</span><p>Use only certificates and provisioning profiles you own or are authorized to use. Files are not uploaded until you connect a backend.</p></div>
+          <button class="primary-btn" id="signButton" disabled><span>Sign IPA</span><span>→</span></button>
+          <p class="backend-hint" id="backendHint">Backend not connected · Upload and signing are currently disabled</p>
+        </div>
+
+        <div class="result hidden" id="result">
+          <div class="success-mark">✓</div><div class="section-kicker">SIGNING COMPLETE</div><h2>Your app is ready.</h2><p class="subtext">The backend confirmed that signing finished successfully.</p>
+          <div class="result-actions"><button class="primary-btn" id="installButton">Install App <span>↗</span></button><button class="secondary-btn" id="copyLink">Copy direct link</button></div>
+          <div class="result-link hidden" id="resultLink"></div>
+        </div>
+      </section>
+    </section>
+    <footer><span>© 2026 DEFORT SIGN</span><span>PRIVATE · SECURE · SIMPLE</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="config.js"></script><script src="script.js"></script>
+</body></html>

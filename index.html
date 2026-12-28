@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100e0d">
+  <meta name="description" content="Defort Sign — a clean workspace for preparing authorized iOS app signing.">
+  <title>Defort Sign — IPA Signing</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Defort Sign home">
+        <img src="assets/logo.svg" alt="" class="brand-mark">
+        <span>defort<span class="brand-light"> sign</span></span>
+      </a>
+      <div class="topbar-right">
+        <span class="secure-indicator"><i></i> PRIVATE WORKSPACE</span>
+        <a class="help-link" href="#security">Security</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span class="eyebrow-line"></span> IOS APP WORKFLOW</div>
+        <h1>IPA <span>Signing</span></h1>
+        <p class="hero-copy">Prepare your app, certificate and provisioning profile in one secure workspace.</p>
+        <div class="workflow-track" aria-label="Signing workflow">
+          <div class="track-step active" data-track="ipa"><span>01</span><b>App file</b></div>
+          <div class="track-rail"></div>
+          <div class="track-step" data-track="p12"><span>02</span><b>Certificate</b></div>
+          <div class="track-rail"></div>
+          <div class="track-step" data-track="profile"><span>03</span><b>Profile</b></div>
+          <div class="track-rail"></div>
+          <div class="track-step" data-track="sign"><span>04</span><b>Sign</b></div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">YOUR WORKSPACE</div>
+            <h2>Signing setup</h2>
+          </div>
+          <span class="session-pill"><i></i><span id="session-label">New session</span></span>
+        </div>
+
+        <div class="step-card" id="ipa-card">
+          <div class="card-head">
+            <div class="step-number">01</div>
+            <div class="card-title-wrap"><h3>Upload IPA File</h3><p>Your iOS application package.</p></div>
+            <span class="status-tag" id="ipa-status">WAITING</span>
+          </div>
+          <div class="dropzone" id="ipa-dropzone" tabindex="0" role="button" aria-label="Choose IPA file">
+            <input id="ipa-file" type="file" accept=".ipa,application/octet-stream" hidden>
+            <div class="upload-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16.5v2A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-2"/></svg></div>
+            <strong>Drop your IPA file here</strong>
+            <span>or <em>browse files</em> from your device</span>
+            <small>IPA format only · Max size configured by server</small>
+          </div>
+          <div class="file-row hidden" id="ipa-file-row">
+            <div class="file-type">IPA</div><div class="file-meta"><strong id="ipa-name">app.ipa</strong><span id="ipa-size">—</span></div>
+            <button class="icon-button" type="button" data-remove="ipa" aria-label="Remove IPA">×</button>
+          </div>
+          <div class="progress-wrap hidden" id="ipa-progress-wrap"><div class="progress-info"><span id="ipa-progress-label">Uploading…</span><b id="ipa-progress-value">0%</b></div><div class="progress-bar"><i id="ipa-progress"></i></div></div>
+          <div class="url-divider"><span></span>OR USE A DIRECT LINK<span></span></div>
+          <div class="url-input-row"><input id="ipa-url" type="url" inputmode="url" placeholder="https://example.com/application.ipa" autocomplete="url"><button class="button button-secondary" id="ipa-url-button" type="button">Import URL</button></div>
+          <p class="field-note" id="ipa-note">A direct URL must be publicly reachable by your configured backend.</p>
+        </div>
+
+        <div class="step-card locked hidden" id="p12-card" aria-disabled="true">
+          <div class="card-head">
+            <div class="step-number">02</div>
+            <div class="card-title-wrap"><h3>Upload P12 Certificate</h3><p>Your authorized signing certificate.</p></div>
+            <span class="status-tag" id="p12-status">LOCKED</span>
+          </div>
+          <div class="step-content">
+            <label class="compact-drop" for="p12-file"><span class="compact-icon">＋</span><span><b>Choose P12 certificate</b><small>PKCS#12 · .p12 only</small></span><span class="choose-text">Browse</span></label>
+            <input id="p12-file" type="file" accept=".p12,application/x-pkcs12" hidden disabled>
+            <div class="file-row hidden" id="p12-file-row"><div class="file-type">P12</div><div class="file-meta"><strong id="p12-name">certificate.p12</strong><span id="p12-size">—</span></div><button class="icon-button" type="button" data-remove="p12" aria-label="Remove P12">×</button></div>
+            <div class="progress-wrap hidden" id="p12-progress-wrap"><div class="progress-info"><span id="p12-progress-label">Uploading…</span><b id="p12-progress-value">0%</b></div><div class="progress-bar"><i id="p12-progress"></i></div></div>
+            <div class="password-wrap hidden" id="password-wrap">
+              <label for="p12-password">P12 Password <span>Optional if certificate has no password</span></label>
+              <div class="password-field"><input id="p12-password" type="password" autocomplete="new-password" placeholder="Enter certificate password"><button id="toggle-password" type="button" aria-label="Show password">SHOW</button></div>
+              <p class="field-note">Password is kept in this page's memory only and sent only when you request signing. It is never saved in browser storage.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card locked hidden" id="profile-card" aria-disabled="true">
+          <div class="card-head">
+            <div class="step-number">03</div>
+            <div class="card-title-wrap"><h3>Upload MobileProvision</h3><p>The provisioning profile for this app.</p></div>
+            <span class="status-tag" id="profile-status">LOCKED</span>
+          </div>
+          <div class="step-content">
+            <label class="compact-drop" for="profile-file"><span class="compact-icon">＋</span><span><b>Choose provisioning profile</b><small>.mobileprovision only</small></span><span class="choose-text">Browse</span></label>
+            <input id="profile-file" type="file" accept=".mobileprovision,application/octet-stream" hidden disabled>
+            <div class="file-row hidden" id="profile-file-row"><div class="file-type">PRO</div><div class="file-meta"><strong id="profile-name">profile.mobileprovision</strong><span id="profile-size">—</span></div><button class="icon-button" type="button" data-remove="profile" aria-label="Remove profile">×</button></div>
+            <div class="progress-wrap hidden" id="profile-progress-wrap"><div class="progress-info"><span id="profile-progress-label">Uploading…</span><b id="profile-progress-value">0%</b></div><div class="progress-bar"><i id="profile-progress"></i></div></div>
+            <div class="compatibility-note"><span class="note-icon">i</span><span>Certificate and profile compatibility must be cryptographically verified by the signing backend before signing.</span></div>
+          </div>
+        </div>
+
+        <div class="sign-panel" id="sign-panel">
+          <div class="sign-panel-copy"><div class="section-kicker">FINAL STEP</div><h3>Ready to sign?</h3><p>All three files must be uploaded before you can continue.</p></div>
+          <button class="button button-primary" id="sign-button" type="button" disabled><span>Sign IPA</span><span class="button-arrow">↗</span></button>
+        </div>
+
+        <div class="job-panel hidden" id="job-panel" aria-live="polite">
+          <div class="job-icon" id="job-icon">…</div><div class="job-copy"><strong id="job-title">Signing request</strong><span id="job-message">Waiting for server response.</span></div><span class="job-status" id="job-status">PENDING</span>
+          <div class="job-progress"><i id="job-progress"></i></div>
+        </div>
+
+        <div class="success-panel hidden" id="success-panel">
+          <div class="success-mark">✓</div><div class="section-kicker">COMPLETED</div><h2>Your App Is Ready!</h2><p id="success-description">The backend confirmed that signing is complete.</p>
+          <div class="app-details"><div><span>APPLICATION</span><b id="app-name">—</b></div><div><span>BUNDLE IDENTIFIER</span><b id="bundle-id">—</b></div><div><span>VERSION</span><b id="app-version">—</b></div><div><span>SIGNING STATUS</span><b class="verified" id="app-status">SIGNED</b></div></div>
+          <div class="success-actions"><a class="button button-primary disabled-link" id="install-button" href="#" aria-disabled="true">Install App <span>↗</span></a><button class="button button-secondary" id="copy-link-button" type="button" disabled>Copy Direct Link</button></div>
+          <p class="field-note" id="install-note">Install availability depends on a valid OTA manifest and supported distribution method.</p>
+        </div>
+      </section>
+
+      <section class="security-section" id="security">
+        <div class="security-icon"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.2c0 4.6 3.2 8.1 7.5 9.8 4.3-1.7 7.5-5.2 7.5-9.8V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <div><strong>Your files. Your control.</strong><p>Use only certificates and provisioning profiles you are authorized to use. File retention and encryption are controlled by your backend deployment.</p></div>
+      </section>
+    </main>
+
+    <footer><a class="brand footer-brand" href="./"><img src="assets/logo.svg" alt=""><span>defort<span class="brand-light"> sign</span></span></a><span>© <span id="year"></span> DEFORT. ALL RIGHTS RESERVED.</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
